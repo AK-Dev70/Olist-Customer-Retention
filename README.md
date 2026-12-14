@@ -1,6 +1,6 @@
 # Olist customer behaviour and retention in USD
 
-[Open the interactive dashboard](https://ak-dev70.github.io/Olist-Customer-Retention/)
+[Download the interactive dashboard](https://github.com/AK-Dev70/Olist-Customer-Retention/raw/refs/heads/main/outputs/Dashboard.html) and open the saved HTML file in your browser.
 
 How many Olist buyers came back on a different day? Of 69,149 buyers with 90 days of follow-up, **903 returned on days 1–90 (1.31%)**. Counting additional orders on the purchase date raises that figure to 1,623 (2.35%). That distinction changes how a retention campaign should be measured.
 
@@ -103,6 +103,6 @@ The refresh targets this 19-month study and its existing report shapes. It stops
 
 ## Verification and publication
 
-The full snapshot was run in SQLite and independently checked in Python. The saved Excel package was inspected for formulas, data, chart and PivotTable totals. A Node test exercises the five HTML views and three selectors using a lightweight DOM substitute. With Node installed, run `node tests/dashboard.cjs` after the full build. The Windows Excel automation and live MySQL execution remain to be verified on a machine with those applications. The GitHub Actions workflow tests synthetic boundary cases and the shared SQL against a MySQL 8.4 service when enabled. It has no deployment step.
+The full snapshot was run in SQLite and independently checked in Python. The saved Excel package was inspected for formulas, data, chart and PivotTable totals. A Node test exercises the five HTML views and three selectors using a lightweight DOM substitute. With Node installed, run `node tests/dashboard.cjs` after the full build. The [GitHub Actions checks](https://github.com/AK-Dev70/Olist-Customer-Retention/actions/workflows/checks.yml) passed with a small synthetic dataset on MySQL 8.4. Full-data MySQL execution and Windows desktop Excel refresh still need local verification. It has no deployment step.
 
 The public project includes aggregate results, code and Excel. The full offline edition keeps the compressed input and standalone MySQL loader under data/. Git ignores those local files, build products and environment files. The dashboard can run on GitHub Pages from the docs folder. To update the published snapshot after a new build, copy build/Dashboard.html to docs/index.html and outputs/Dashboard.html after checking the results.
