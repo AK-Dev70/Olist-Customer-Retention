@@ -1,0 +1,13 @@
+test_name,severity,exceptions
+Buyer profile count difference,error,0
+Invalid time order,error,0
+Missing exchange rates,error,0
+Missing fact rows,error,0
+Month zero mismatch,error,0
+Source sales gap in BRL cents,error,0
+USD sales gap in cents,error,0
+Missing review,info,622
+Orders with multiple reviews,info,521
+Payment absent,info,0
+Payment gap above one BRL cent,info,268
+Unknown delivery timing,info,8

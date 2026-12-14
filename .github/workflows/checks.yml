@@ -1,0 +1,40 @@
+name: Verify analytics
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: fixture_db_only
+          MYSQL_ROOT_HOST: "%"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check portable SQL and build a tiny fixture
+        run: |
+          python -m unittest discover -s tests -v
+          python -c "from tests.test_pipeline import fixture; fixture('tiny.zip')"
+          python pipeline.py --input tiny.zip --mysql
+      - name: Check the same queries on MySQL
+        env:
+          MYSQL_PWD: fixture_db_only
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -u root < build/workbench.sql
+          mysql --protocol=tcp -h 127.0.0.1 -u root olist_retention_usd < sql/06_explore.sql
+          result=$(mysql --protocol=tcp -h 127.0.0.1 -u root -N -B olist_retention_usd -e "SELECT COUNT(*) FROM v_summary WHERE buyers=3 AND order_count=4 AND sales_usd=81.94 AND rate_90=0.5")
+          test "$result" = 1
+          errors=$(mysql --protocol=tcp -h 127.0.0.1 -u root -N -B olist_retention_usd -e "SELECT COUNT(*) FROM v_quality WHERE severity='error' AND exceptions<>0")
+          test "$errors" = 0

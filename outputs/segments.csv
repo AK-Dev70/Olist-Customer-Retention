@@ -1,0 +1,7 @@
+segment,buyers,order_count,sales_usd,avg_recency_days,value_usd
+Other single,60437,60437,1462820.46,253.1,24.2
+High-value single,12200,12200,1599505.92,264.1,131.11
+Recent single,11714,11714,436180.17,29.4,37.24
+Dormant repeat,1319,2747,104800.76,315.0,79.45
+Other repeat,1116,2354,76867.82,102.2,68.88
+Recent high-value repeat,174,408,22967.78,29.5,132.0

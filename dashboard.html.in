@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olist • Customer behaviour and retention</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#182f35;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1180px,94%);margin:auto}header{background:#10383c;color:white;padding:25px 0 0}
+small,.tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#49706f}
+header small{color:#abe3ce}h1{font:normal clamp(27px,3.4vw,43px)/1.12 Georgia,serif;margin:15px 0 22px}
+.flex,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{justify-content:flex-start;gap:18px}button,select{font:inherit;cursor:pointer;border:1px solid #cadbd5;border-radius:6px;background:white;padding:6px 12px;color:#164541}
+nav button{background:none;color:#c4d9d7;padding:9px 1px 12px;border:0;border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-pressed=true],nav button:hover{color:white;border-color:#8be5bf}#stamp{font-size:13px;color:#cee4df}
+main{padding:22px 0}.kpis,.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:16px}
+.kpis>div,article{background:white;border:1px solid #e1e6e0;border-radius:12px;padding:19px;min-width:0}
+.kpis strong{display:block;font-size:clamp(24px,2.45vw,32px);letter-spacing:-1px;margin:7px 0 0;line-height:1.25}
+.kpis span,p,footer{font-size:13px;color:#566d70}p{margin:6px 0 14px}h2{font-size:18px;letter-spacing:-.3px;margin:0}h3{font-size:14px;margin:13px 0 5px}
+.cols{grid-template-columns:1.65fr 1fr}.duo{grid-template-columns:1fr 1fr}
+svg{width:100%;display:block}svg text{font:12px "Segoe UI",Arial,sans-serif;fill:#617274}circle{fill:#fff;stroke:#087969;stroke-width:2}circle:hover,circle:focus{fill:#e7914d}
+.row{margin:15px 0 4px;font-size:14px}.track{height:8px;border-radius:8px;background:#edf2ee}.bar{height:100%;background:#168575;border-radius:8px}
+.tip{background:#dfeee6;border-left:4px solid #168575;padding:14px 18px;margin:15px 0;border-radius:0 8px 8px 0;font-size:14px}
+.scroll{overflow:auto;max-height:540px}table{width:100%;border-spacing:0;white-space:nowrap;font-size:13px}
+td,th{text-align:right;padding:8px 10px;border-bottom:1px solid #e7efeb}th{background:#e8efeb;top:0;position:sticky;z-index:1}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#f2f6f3;font-weight:600}th:first-child{z-index:2}
+tr:hover td{background:#f4f8f7}footer{margin-top:16px}a{color:#126757}#detail{min-height:22px;color:#126757;font-weight:600;font-size:13px}
+@media(max-width:830px){.cols{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}article,.kpis>div{padding:13px}nav{gap:12px;font-size:14px}}
+@media(max-width:490px){.kpis{gap:7px}.kpis strong{font-size:20px}.tag{font-size:10px;letter-spacing:.5px}.kpis span{font-size:11px}nav{gap:9px;font-size:12px}.row{gap:3px;font-size:13px}}
+@media print{body{background:white}nav,select{display:none}.scroll{max-height:none}article{break-inside:avoid}}
+</style>
+<header><div><div class="flex"><small>Olist &nbsp; / &nbsp; Brazil</small><div id="stamp">Jan 2017 – Jul 2018 &nbsp; • &nbsp; Delivered orders &nbsp; • &nbsp; USD</div></div>
+<h1>Customer behaviour &amp; retention</h1>
+<nav aria-label="Report sections"></nav></div></header>
+<main><section class="kpis"></section><section id="report"></section>
+<footer>Source — <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist public dataset</a>. USD amounts use <a href="https://fred.stlouisfed.org/series/EXBZUS">monthly Federal Reserve rates</a> for each purchase month. Item sales exclude freight. Customer history starts in January 2017. Figures describe this sample only.</footer></main>
+<script>
+const d=__DATA__,s=d.summary[0],el=q=>document.querySelector(q)
+const fmt=(n,p=0)=>n==null?'—':n.toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p}),cash=n=>'$'+fmt(n,2),pct=n=>n==null?'—':fmt(100*n,2)+'%',clean=x=>x.replaceAll('_',' ')
+const card=(k,v,t)=>'<div><div class="tag">'+k+'</div><strong>'+v+'</strong><span>'+t+'</span></div>'
+const bars=(a,k,v,format,scale=Math.max(...a.map(x=>x[v])))=>a.map(x=>'<div class="row"><span>'+clean(x[k])+'</span><b>'+format(x[v])+'</b></div><div class="track"><div class="bar" style="width:'+100*x[v]/scale+'%"></div></div>').join('')
+const table=(headers,rows)=>'<div class="scroll"><table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const article=(title,note,body)=>'<article><h2>'+title+'</h2><p>'+note+'</p>'+body+'</article>',tip=t=>'<div class="tip">'+t+'</div>'
+const select=(id,list)=>'<select aria-label="'+id+'" id="'+id+'">'+list.map(x=>'<option>'+x+'</option>').join('')+'</select>'
+el('.kpis').innerHTML=card('Item sales','$'+fmt(s.sales_usd/1e6,2)+'m',cash(s.aov_usd)+' per order')+card('Orders',fmt(s.order_count),fmt(s.buyers)+' distinct buyers')+card('Repeat buyers',pct(s.repeat_rate),fmt(s.repeat_buyers)+' with 2+ orders')+card('90-day repeat',pct(s.rate_90),fmt(s.returned_90)+' of '+fmt(s.eligible_90)+' eligible')
+const report=el('#report')
+function trend(){
+ const k=el('#metric').selectedIndex,a=d.monthly,v=['sales_usd','order_count','aov_usd'][k],format=k===1?fmt:cash
+ const max=Math.ceil(Math.max(...a.map(x=>x[v]))/[100000,2000,15][k])*[100000,2000,15][k]
+ const point=(r,i)=>[66+30*i,220-188*r[v]/max],pts=a.map(point)
+ let svg='<svg viewBox="0 0 640 255" role="img" aria-label="Monthly trend">'
+ for(let i=0;i<5;i++){let y=220-47*i;svg+='<path stroke="#e7eeeb" d="M64 '+y+'H619"/><text x="55" text-anchor="end" y="'+(y+4)+'">'+fmt(max*i/4)+'</text>'}
+ svg+='<polygon fill="#e2f1ec" points="66,220 '+pts.join(' ')+' 606,220"/><polyline fill="none" stroke="#087969" stroke-width="3" points="'+pts.join(' ')+'"/>'
+ a.forEach((r,i)=>{let [x,y]=pts[i];svg+='<circle tabindex="0" r="4" data-i="'+i+'" cx="'+x+'" cy="'+y+'"><title>'+r.month_key+' '+format(r[v])+'</title></circle>';if(i%3===0)svg+='<text x="'+x+'" y="243" text-anchor="middle">'+r.month_key+'</text>'})
+ el('#plot').innerHTML=svg+'</svg>'
+ function show(i){let r=a[i];el('#detail').textContent=r.month_key+'   /   '+format(r[v])+(i?'   /   '+pct(r[v]/a[i-1][v]-1)+' vs prior month':'')}
+ document.querySelectorAll('circle').forEach(c=>c.onfocus=c.onmouseenter=c.onclick=()=>show(+c.dataset.i));show(a.length-1)
+}
+function overview(){
+ report.innerHTML='<div class="cols"><article><div class="flex"><h2>Monthly performance</h2>'+select('metric',['Sales ($)','Orders','Order value ($)'])+'</div><div id="plot"></div><div id="detail"></div></article>'+
+ article('Customer segments','Sales by recency, frequency and spend',bars([...d.segments].sort((a,b)=>b.sales_usd-a.sales_usd),'segment','sales_usd',n=>'$'+fmt(n)))+'</div>'+
+ tip('<b>First purchase to second purchase.</b> Test a follow-up with a random subset of recent single-order buyers. Compare 90-day repeat rates against a holdout before expanding.')+
+ article('Completed quarters','July 2018 contributes to totals and monthly results only.',table(['Quarter','Orders','Item sales','Change'],d.quarterly.map(r=>[r.quarter_key,fmt(r.order_count),cash(r.sales_usd),pct(r.qoq)])))
+ el('#metric').onchange=trend;trend()
+}
+function retention(){
+ let a=d.cohorts.filter(r=>r.month_age===0),sums={}
+ d.cohorts.forEach(r=>sums[r.cohort+':'+r.month_age]=r)
+ report.innerHTML='<article><div class="flex"><h2>Returns by first purchase month</h2>'+select('view',['Retention rate','Active buyers'])+'</div><p>M1 is the calendar month after the first purchase. Darker shading indicates a higher rate. Blank cells fall beyond July 2018.</p><div id="heat"></div></article>'+
+ tip('<b>What changes when we exclude same-day orders?</b> Of '+fmt(d.sensitivity[0].eligible)+' eligible buyers, '+fmt(d.sensitivity[0].later_buyers)+' ('+pct(d.sensitivity[0].later_rate)+') bought again on days 1–90. The inclusive rate is '+pct(s.rate_90)+'. Each person counts once per active calendar month.')+
+ article('Purchase frequency','Each buyer appears once. Second-order timing includes same-day purchases.',table(['Orders per buyer','Buyers','Sales','Mean days to second'],d.frequency.map(r=>[r.purchases,fmt(r.buyers),cash(r.sales_usd),fmt(r.mean_days_to_second,1)])))
+ function heat(){let ages=a.map((x,i)=>i);el('#heat').innerHTML=table(['Cohort','Buyers',...ages.map(i=>'M'+i)],a.map(x=>[x.cohort,fmt(x.buyers),...ages.map(i=>{let r=sums[x.cohort+':'+i];return !r?'':'<span style="display:block;padding:3px;background:rgba(39,164,137,'+(i?Math.min(.65,r.retention*80):.13)+')" title="'+fmt(r.active_buyers)+' / '+fmt(r.buyers)+'">'+(el('#view').selectedIndex?fmt(r.active_buyers):pct(r.retention))+'</span>'})]))}
+ el('#view').onchange=heat;heat()
+}
+function service(){
+ let on=d.delivery.find(x=>x.service==='On time'),late=d.delivery.find(x=>x.service==='Late')
+ report.innerHTML=article('Ratings and delivery','Low ratings are one or two stars. Missing reviews are excluded from both rating metrics.',table(['Timing','Orders','Rated','Mean stars','Low ratings','Mean days'],d.delivery.map(r=>[r.service,fmt(r.order_count),fmt(r.rated),fmt(r.stars,2),pct(r.low_rating_rate),fmt(r.days_to_delivery,1)])))+
+ tip('Late deliveries averaged <b>'+fmt(on.stars-late.stars,2)+' fewer stars</b> than on-time deliveries. Check transport routes and order mix before attributing the difference to delays.')+
+ '<article><div class="flex"><h2>State performance</h2>'+select('sort',['Highest sales','Highest late rate','Lowest rating'])+'</div><p>Late rates use orders with known delivery timing. A buyer may order in multiple states.</p><div id="regions"></div></article>'
+ function sort(){let i=el('#sort').selectedIndex;el('#regions').innerHTML=table(['State','Orders','Buyers','Sales','Avg. order','Late rate','Stars'],[...d.states].sort((a,b)=>[b.sales_usd-a.sales_usd,b.late_rate-a.late_rate,a.stars-b.stars][i]).map(r=>[r.state_code,fmt(r.order_count),fmt(r.buyers),cash(r.sales_usd),cash(r.aov_usd),pct(r.late_rate),fmt(r.stars,2)]))}
+ el('#sort').onchange=sort;sort()
+}
+function value(){
+ report.innerHTML=article('180-day customer value','Estimated revenue per newly acquired buyer equals the average initial order plus repeat spend from mature buyers in the same first-order band.',table(['First order','Mature buyers','Historical 180 days','Repeat component','Newer buyers','First order mean','Estimate'],d.value.map(r=>[r.ticket_band,fmt(r.sample_size),cash(r.historical_180_usd),cash(r.repeat_component_usd),fmt(r.new_buyers),cash(r.new_first_usd),cash(r.estimated_180_usd)])))+
+ tip('This estimate assumes similar repeat spending across cohorts. Product costs are unavailable, so the ranking below uses item sales. The Excel Categories tab accepts optional total costs.')+
+ article('Category mix','Freight is shown separately. An order can span several categories.',table(['Category','Units','Orders','Sales','Sales share','Freight'],d.categories.map(r=>[clean(r.category),fmt(r.units),fmt(r.order_count),cash(r.sales_usd),pct(r.sales_share),cash(r.freight_usd)])))
+}
+function audit(){report.innerHTML='<div class="cols">'+article('Reconciliation','Structural checks must return zero. Other counts describe source coverage.',table(['Check','Type','Count'],d.quality.map(r=>[r.test_name,r.severity==='error'?'Required':'Information',fmt(r.exceptions)])))+article('Order coverage','All source orders are counted exactly once.',table(['Scope','Orders'],d.coverage.map(r=>[r.scope_group,fmt(r.order_count)])))+'</div>'+tip('For orders with multiple reviews, the latest answer wins. Differences in payment totals are retained for investigation. Item sales come from the item table.')}
+let pages={'Overview':overview,'Retention':retention,'Delivery':service,'Value & products':value,'Data checks':audit}
+for(let [name,fn] of Object.entries(pages)){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn()};el('nav').append(b)}
+el('nav button').click()
+</script></html>

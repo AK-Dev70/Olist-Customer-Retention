@@ -1,0 +1,4 @@
+service,order_count,rated,stars,days_to_delivery,low_rating_rate
+Late,6138,5993,2.224,35.22,0.6369097280160186
+On time,83714,83237,4.284,11.17,0.09379242404219278
+Unknown,8,8,4.5,,0.125

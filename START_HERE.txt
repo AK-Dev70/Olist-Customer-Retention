@@ -1,0 +1,45 @@
+GitHub edition: open outputs/Dashboard.html or outputs/Olist_Analysis.xlsx directly.
+For local source data and the MySQL loader follow README.md under Rebuild from the original release.
+The directions below refer to the separate offline package.
+
+OLIST   /   CUSTOMER BEHAVIOUR AND RETENTION
+Windows quick start for the USD edition
+All reports use US dollars ($). The original data stays in Brazilian reais.
+See docs\EXCHANGE_RATES.md for the conversion rates and calculation.
+
+1. Right-click the downloaded ZIP, choose Extract All and open the Olist folder.
+   Keep the folder together. Leave data\olist.zip compressed.
+
+2. For an immediate review, double-click outputs\Dashboard.html in Edge or Chrome.
+   No server or internet is needed. Use the five tabs. Try Retention, then switch
+   Retention rate to Active buyers. An empty cell means the month was unobserved.
+
+3. Open outputs\Olist_Analysis.xlsx in Excel 2021 or Microsoft 365.
+   In Dashboard B13, change SP to RJ. The order count should become 11,587.
+   Check Pivots for orders and sales, then Summary row 20 for later-day returns.
+   On Categories, total cost inputs in H are optional. Leave them blank unless
+   you have evidence for the full cost of goods sold for that category.
+   Keep the original workbook unchanged. Save your experiments as a new copy.
+
+4. Read docs\FINDINGS.md in VS Code or Notepad. README.md has detailed setup.
+   In VS Code press Ctrl+Shift+V for a formatted Markdown preview.
+
+5. To use MySQL, start a local MySQL 8.0.21+ or 8.4 server. Open Workbench.
+   Confirm that olist_retention_usd does not already exist. Use File > Run SQL Script
+   and select data\Workbench.sql. Stop on errors. This creates a NEW database.
+   Refresh Schemas, double-click olist_retention_usd and open sql\06_explore.sql.
+   Run SELECT * FROM v_summary; and compare with outputs\summary.csv.
+   No Python is needed for this route. Do not run the loader twice on one schema.
+
+6. To rebuild from source with Python 3.11 or newer, double-click Run_Windows.cmd.
+   It creates build\ and opens a fresh dashboard. It does not connect to MySQL,
+   upload any files or change the saved outputs. Close files in build before reruns.
+   If your device blocks a script, use the plain Python commands in README.md.
+
+Reference totals
+   99,441 input orders                 89,860 delivered orders in the study
+   86,960 unique buyers               $3,703,142.91 in merchandise sales
+   2,609 repeat buyers                903 buyers back on days 1 to 90
+
+The study uses delivered purchases from January 2017 through July 2018.
+Data attribution and changes are documented in DATA_LICENSE.md.
