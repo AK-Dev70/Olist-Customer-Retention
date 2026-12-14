@@ -1,5 +1,7 @@
 # Olist customer behaviour and retention in USD
 
+[**View the live dashboard**](https://ak-dev70.github.io/Olist-Customer-Retention/)
+
 [Download the interactive dashboard](https://github.com/AK-Dev70/Olist-Customer-Retention/raw/refs/heads/main/outputs/Dashboard.html) and open the saved HTML file in your browser.
 
 How many Olist buyers came back on a different day? Of 69,149 buyers with 90 days of follow-up, **903 returned on days 1–90 (1.31%)**. Counting additional orders on the purchase date raises that figure to 1,623 (2.35%). That distinction changes how a retention campaign should be measured.
@@ -24,7 +26,7 @@ This study uses the Brazilian E-Commerce Public Dataset by Olist. It covers purc
 
 ## Review without installation
 
-Download or extract the project. Open **outputs/Dashboard.html** in a browser. A repository file viewer may show HTML source, so open the saved file locally. All data and logic are embedded. Select monthly sales, orders or average order value. In Retention, switch between customer counts and percentages. In Delivery, sort the state table by late rate.
+Use the live dashboard above, or download the project for offline use. Open **outputs/Dashboard.html** in a browser. A repository file viewer may show HTML source, so open the saved file locally. All data and logic are embedded. Select monthly sales, orders or average order value. In Retention, switch between customer counts and percentages. In Delivery, sort the state table by late rate.
 
 Open **outputs/Olist_Analysis.xlsx** with Excel 2021 or Microsoft 365 for XLOOKUP. In Dashboard B13, select SP or RJ. The state row updates while the nationwide totals stay fixed. The two native PivotTables use Breakdown. The Categories sheet accepts optional total cost of goods sold in column H. Blank cells keep gross profit and margin unavailable. A zero cost means an explicitly known zero. The source provides no product cost figures.
 
@@ -103,6 +105,6 @@ The refresh targets this 19-month study and its existing report shapes. It stops
 
 ## Verification and publication
 
-The full snapshot was run in SQLite and independently checked in Python. The saved Excel package was inspected for formulas, data, chart and PivotTable totals. A Node test exercises the five HTML views and three selectors using a lightweight DOM substitute. With Node installed, run `node tests/dashboard.cjs` after the full build. The [GitHub Actions checks](https://github.com/AK-Dev70/Olist-Customer-Retention/actions/workflows/checks.yml) passed with a small synthetic dataset on MySQL 8.4. Full-data MySQL execution and Windows desktop Excel refresh still need local verification. It has no deployment step.
+The full snapshot was run in SQLite and independently checked in Python. The saved Excel package was inspected for formulas, data, chart and PivotTable totals. A Node test exercises the five HTML views and three selectors using a lightweight DOM substitute. With Node installed, run `node tests/dashboard.cjs` after the full build. The [GitHub Actions checks](https://github.com/AK-Dev70/Olist-Customer-Retention/actions/workflows/checks.yml) passed with a small synthetic dataset on MySQL 8.4. Full-data MySQL execution and Windows desktop Excel refresh still need local verification.
 
-The public project includes aggregate results, code and Excel. The full offline edition keeps the compressed input and standalone MySQL loader under data/. Git ignores those local files, build products and environment files. The dashboard can run on GitHub Pages from the docs folder. To update the published snapshot after a new build, copy build/Dashboard.html to docs/index.html and outputs/Dashboard.html after checking the results.
+The public project includes aggregate results, code and Excel. The full offline edition keeps the compressed input and standalone MySQL loader under data/. Git ignores those local files, build products and environment files. GitHub Pages publishes the live dashboard from the `docs` folder on `main`. To update the published snapshot after a new build, copy build/Dashboard.html to docs/index.html and outputs/Dashboard.html after checking the results.
